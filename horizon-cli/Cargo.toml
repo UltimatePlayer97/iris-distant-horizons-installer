@@ -1,0 +1,26 @@
+[package]
+name = "iris-dh-horizon"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+description = "Download the Distant Horizons & Iris Shaders pack and import it into the Horizon launcher"
+license = "MIT"
+repository = "https://github.com/UltimatePlayer97/iris-distant-horizons-installer"
+readme = "README.md"
+keywords = ["minecraft", "horizon", "modpack", "distant-horizons"]
+categories = ["command-line-utilities", "games"]
+
+[[bin]]
+name = "iris-dh-horizon"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4.5", features = ["derive", "env"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+ureq = { version = "2", default-features = false, features = ["tls", "json"] }
+
+[dev-dependencies]
+tempfile = "3"

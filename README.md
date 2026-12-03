@@ -74,6 +74,51 @@ Note: if the JAR file does not open with Java (example WinRAR, 7zip or Notepad),
 
 ---
 
+## Horizon Launcher (Cargo CLI)
+
+Horizon Launcher is a Rust reimplementation of Minecraft: Java Edition and **does not run Java mods**. Importing this pack into Horizon puts it on the Modpacks page and writes Horizon's coverage report, but it does not make Iris or Distant Horizons run in Horizon. Use the Java installer above to play the pack in a Java launcher.
+
+The `horizon-cli` crate downloads the same Modrinth `.mrpack`, checks its SHA-512, finds the Horizon launcher and runs `horizon-launcher modpack import` for you. It needs Rust 1.88 or newer.
+
+```bash
+cargo run --release -- list
+cargo run --release -- import --minecraft 1.21.1
+```
+
+By default the newest stable pack is imported. Pick a version with `--minecraft`, `--pack`, or both:
+
+```bash
+cargo run --release -- import --pack 0.4.2 --minecraft 26.2
+```
+
+Use an existing `.mrpack` or point at the launcher explicitly:
+
+```bash
+cargo run --release -- import --mrpack ./pack.mrpack --horizon ~/Downloads/horizon-launcher
+```
+
+Other commands:
+
+```bash
+cargo run --release -- list --json
+cargo run --release -- download --minecraft 1.20.1 --output ./pack.mrpack
+cargo run --release -- import --download-only --minecraft 1.20.1
+```
+
+`cargo install --path horizon-cli` installs the `iris-dh-horizon` binary.
+
+The launcher is found in this order: `--horizon`, `HORIZON_LAUNCHER`, `PATH`, the Linux desktop entry, then common install folders (including `~/Downloads`). If it cannot be found, the `.mrpack` is still downloaded and can be imported from Horizon's Modpacks page.
+
+Run the checks with:
+
+```bash
+cargo fmt --all --check
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace
+```
+
+---
+
 ## Acknowledgements
 This project is a fork of the [Additive Installer](https://github.com/skywardmc/additive-installer), created by the SkywardMC team.  
 The original installer served as the foundation for this tool, and we greatly appreciate their work on providing a robust and well-rounded codebase.  

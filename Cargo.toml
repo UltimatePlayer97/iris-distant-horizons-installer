@@ -1,0 +1,4 @@
+[workspace]
+members = ["horizon-cli"]
+default-members = ["horizon-cli"]
+resolver = "2"
